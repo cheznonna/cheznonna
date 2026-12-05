@@ -2,35 +2,50 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chez Nonna – Video</title>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: black;
-      overflow: hidden;
-    }
-
-    video {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: black;
-    }
+    body { margin: 0; background: #000; color: #fff; font: 1rem system-ui, sans-serif; }
+    video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+    .playback { position: fixed; right: 0; bottom: 1.5rem; left: 0; text-align: center; }
+    button, a { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .5rem; background: #fff; color: #111; font: inherit; }
+    [hidden] { display: none; }
   </style>
 </head>
-
 <body>
+  <video autoplay muted loop playsinline webkit-playsinline preload="auto" controls
+         poster="promo-poster.jpg" src="promo.mp4?v=96-safari"></video>
+  <div class="playback" hidden>
+    <button type="button">Video afspelen</button>
+    <a href="promo.mp4?v=96-safari" hidden>Open MP4</a>
+  </div>
+  <script>
+    const video = document.querySelector('video');
+    const playback = document.querySelector('.playback');
+    const button = playback.querySelector('button');
+    const directLink = playback.querySelector('a');
 
-  <video autoplay muted loop playsinline preload="auto">
-    <source src="promo.mp4" type="video/mp4">
-  </video>
+    function showFallback() {
+      playback.hidden = false;
+      directLink.hidden = !video.error;
+    }
 
+    function playVideo() {
+      if (video.error) video.load();
+      video.muted = true;
+      const attempt = video.play();
+      if (attempt) attempt.catch(showFallback);
+    }
+
+    video.controls = false;
+    video.addEventListener('playing', () => { playback.hidden = true; });
+    video.addEventListener('pause', showFallback);
+    video.addEventListener('error', showFallback);
+    button.addEventListener('click', playVideo);
+    if (video.paused) {
+      showFallback();
+      playVideo();
+    }
+  </script>
 </body>
 </html>
