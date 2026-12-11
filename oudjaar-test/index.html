@@ -21,6 +21,12 @@
 #hint.show{display:block}
 @media(max-aspect-ratio:1/1){.logo{top:12%}.head{top:47%}#clock{font-size:clamp(76px,17vw,160px)}}
 #happy{position:fixed;inset:0;display:none;background:#000;z-index:10;align-items:center;justify-content:center}#happy video{width:100%;height:100%;object-fit:contain}#happy.show{display:flex}
+
+/* Final layout overrides */
+.frame,.flags,.logo,.fire{display:none!important}
+.head{display:block!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;font-size:0!important;line-height:0!important}
+#screen:after{content:"";position:absolute;left:25%;right:25%;top:58%;height:29%;background:linear-gradient(180deg,#fff1ce 0%,#ffedc5 50%,#fff0cf 100%);border-top:2px solid rgba(155,99,23,.72);border-bottom:2px solid rgba(155,99,23,.72);box-shadow:0 0 16px rgba(111,65,10,.12)}
+#clock{position:absolute!important;z-index:2;left:25%;right:25%;top:61%;height:23%;width:auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(64px,12vw,220px)!important;line-height:1!important;letter-spacing:.015em}
 </style></head><body><main id="screen"><div class="frame"></div><div class="flags"><span>🇮🇹</span><span>🇧🇪</span><span>🇪🇸</span></div><div class="logo">Chez<br>Nonna<br>🍺</div><div class="fire">✺　✷　✺</div><div class="head">AFTELLING NAAR 2027<br>DÉCOMPTE VERS 2027<div class="rule"></div><div id="clock">05:00</div><div class="rule"></div><div class="sub">CHEZ NONNA · KOKSIJDE</div></div></main>
 <div id="panel"><button id="test60">Test 60 sec.</button><button id="test5">Test 5 min.</button><button id="midnight">Test 00:00</button><button id="real">Echte datum/tijd</button><button id="full">Volledig scherm</button></div><div id="hint"></div><div id="happy"><video id="happyVideo" playsinline muted loop preload="auto"><source src="happy2027.mov" type="video/quicktime"></video></div>
 <script>
