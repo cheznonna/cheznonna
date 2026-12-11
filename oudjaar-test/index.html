@@ -44,6 +44,10 @@ html,body{position:fixed!important;inset:0!important;width:100%!important;height
 .head{top:64%!important;left:12%!important;right:12%!important;height:25%!important}
 #clock{font-size:clamp(54px,10vw,170px)!important}
 body.presentation #panel,body.presentation #hint{display:none!important}
+
+/* Viewport edge-to-edge override: avoid vw/vh sizing and centering constraints */
+html,body{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#screen{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;inset:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;transform:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#090604 url("countdown-bg-clean.png") center center/cover no-repeat!important;z-index:1!important}
 </style></head><body><main id="screen"><div class="frame"></div><div class="flags"><span>🇮🇹</span><span>🇧🇪</span><span>🇪🇸</span></div><div class="logo">Chez<br>Nonna<br>🍺</div><div class="fire">✺　✷　✺</div><div class="head"><div id="clock">05:00</div></div></main>
 <div id="panel"><button id="test60">Test 60 sec.</button><button id="test5">Test 5 min.</button><button id="midnight">Test 00:00</button><button id="real">Echte datum/tijd</button><button id="full">Volledig scherm</button></div><div id="hint"></div><div id="happy"><video id="happyVideo" playsinline muted loop preload="auto"><source src="happy2027.mov" type="video/quicktime"></video></div>
 <script>
