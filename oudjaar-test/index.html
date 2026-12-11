@@ -16,17 +16,19 @@
 #hint{position:fixed;bottom:10px;left:10px;background:#000b;color:white;padding:7px 10px;border-radius:6px;font:12px system-ui;display:none}
 #hint.show{display:block}
 @media(max-aspect-ratio:1/1){.logo{top:12%}.head{top:47%}#clock{font-size:clamp(76px,17vw,160px)}}
+#happy{position:fixed;inset:0;display:none;background:#000;z-index:10;align-items:center;justify-content:center}#happy video{width:100%;height:100%;object-fit:contain}#happy.show{display:flex}
 </style></head><body><main id="screen"><div class="frame"></div><div class="flags"><span>🇮🇹</span><span>🇧🇪</span><span>🇪🇸</span></div><div class="logo">Chez<br>Nonna<br>🍺</div><div class="fire">✺　✷　✺</div><div class="head">AFTELLING NAAR 2027<br>DÉCOMPTE VERS 2027<div class="rule"></div><div id="clock">05:00</div><div class="rule"></div><div class="sub">CHEZ NONNA · KOKSIJDE</div></div></main>
-<div id="panel"><button id="test60">Test 60 sec.</button><button id="test5">Test 5 min.</button><button id="midnight">Test 00:00</button><button id="real">Echte datum/tijd</button><button id="full">Volledig scherm</button></div><div id="hint"></div>
+<div id="panel"><button id="test60">Test 60 sec.</button><button id="test5">Test 5 min.</button><button id="midnight">Test 00:00</button><button id="real">Echte datum/tijd</button><button id="full">Volledig scherm</button></div><div id="hint"></div><div id="happy"><video id="happyVideo" playsinline muted loop preload="auto"><source src="happy2027.mov" type="video/quicktime"></video></div>
 <script>
-const clock=document.getElementById('clock'),panel=document.getElementById('panel'),hint=document.getElementById('hint');let testEnd=null,force=false;
+const clock=document.getElementById('clock'),panel=document.getElementById('panel'),hint=document.getElementById('hint'),happy=document.getElementById('happy'),happyVideo=document.getElementById('happyVideo');let testEnd=null,force=false,showingHappy=false;
+function showHappy(){if(showingHappy)return;showingHappy=true;happy.classList.add('show');document.getElementById('screen').style.display='none';panel.style.display='none';hint.textContent='Happy 2027';try{happyVideo.currentTime=0;const p=happyVideo.play();if(p&&p.catch)p.catch(()=>{hint.classList.add('show');hint.textContent='Tik op het scherm om de Happy 2027-video te starten.';happy.addEventListener('click',()=>happyVideo.play(),{once:true})})}catch(e){hint.classList.add('show')}}
 if(new URLSearchParams(location.search).has('test')){panel.classList.add('show');hint.classList.add('show');hint.textContent='TESTMODUS – gebruik de knoppen linksboven.'}
 function fmt(ms){let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function tick(){if(force){clock.textContent='00:00';return}if(testEnd!==null){let left=testEnd-Date.now();if(left<=0){testEnd=null;force=true;clock.textContent='00:00';hint.textContent='00:00 – Happy 2027 fase (video wordt nog gekoppeld)'}else clock.textContent=fmt(left);return}
-let now=new Date(),start=new Date('2026-12-31T23:55:00+01:00'),target=new Date('2027-01-01T00:00:00+01:00');if(now<start)clock.textContent='05:00';else if(now<target)clock.textContent=fmt(target-now);else clock.textContent='00:00'}
+function tick(){if(force){clock.textContent='00:00';showHappy();return}if(testEnd!==null){let left=testEnd-Date.now();if(left<=0){testEnd=null;force=true;clock.textContent='00:00';hint.textContent='00:00 – Happy 2027 fase (video wordt nog gekoppeld)'}else clock.textContent=fmt(left);return}
+let now=new Date(),start=new Date('2026-12-31T23:55:00+01:00'),target=new Date('2027-01-01T00:00:00+01:00');if(now<start)clock.textContent='05:00';else if(now<target)clock.textContent=fmt(target-now);else{clock.textContent='00:00';showHappy()}}
 document.getElementById('test60').onclick=()=>{force=false;testEnd=Date.now()+60000;hint.textContent='Test: 60 seconden';tick()};
 document.getElementById('test5').onclick=()=>{force=false;testEnd=Date.now()+300000;hint.textContent='Test: 5 minuten';tick()};
-document.getElementById('midnight').onclick=()=>{testEnd=null;force=true;hint.textContent='00:00 – Happy 2027 fase (video wordt nog gekoppeld)';tick()};
+document.getElementById('midnight').onclick=()=>{testEnd=null;force=true;hint.textContent='00:00 – Happy 2027';tick()};
 document.getElementById('real').onclick=()=>{testEnd=null;force=false;hint.textContent='Echte Belgische datum/tijd actief';tick()};
 document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 tick();setInterval(tick,200);
