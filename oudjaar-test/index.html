@@ -27,6 +27,15 @@
 .head{display:block!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;font-size:0!important;line-height:0!important}
 #screen:after{content:"";position:absolute;left:25%;right:25%;top:58%;height:29%;background:linear-gradient(180deg,#fff1ce 0%,#ffedc5 50%,#fff0cf 100%);border-top:2px solid rgba(155,99,23,.72);border-bottom:2px solid rgba(155,99,23,.72);box-shadow:0 0 16px rgba(111,65,10,.12)}
 #clock{position:absolute!important;z-index:2;left:25%;right:25%;top:61%;height:23%;width:auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(64px,12vw,220px)!important;line-height:1!important;letter-spacing:.015em}
+
+/* Landscape TV canvas and clean live countdown panel */
+#screen{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);left:50%;top:50%;right:auto;bottom:auto;inset:auto;transform:translate(-50%,-50%);background-size:100% 100%;overflow:hidden}
+.frame,.flags,.logo,.fire{display:none!important}
+.head{display:flex!important;position:absolute!important;top:43%!important;left:22%!important;right:22%!important;height:45%!important;flex-direction:column!important;align-items:center!important;justify-content:space-evenly!important;gap:0!important;margin:0!important;padding:1.2% 1.5%!important;background:rgba(255,239,205,.97)!important;border-top:2px solid rgba(155,99,23,.78)!important;border-bottom:2px solid rgba(155,99,23,.78)!important;box-shadow:0 0 16px rgba(111,65,10,.12)!important;text-align:center!important;font-size:clamp(12px,2.2vw,34px)!important;line-height:1.15!important;z-index:3!important}
+.head .rule{display:none!important}
+#clock{position:static!important;left:auto!important;right:auto!important;top:auto!important;width:100%!important;height:auto!important;display:block!important;font-size:clamp(48px,9vw,150px)!important;line-height:1!important;white-space:nowrap!important}
+.sub{font-size:clamp(8px,1.3vw,20px)!important}
+@media(max-aspect-ratio:1/1){#screen{width:100vw;height:56.25vw}.head{font-size:clamp(10px,2.1vw,22px)!important}#clock{font-size:clamp(40px,9vw,78px)!important}}
 </style></head><body><main id="screen"><div class="frame"></div><div class="flags"><span>🇮🇹</span><span>🇧🇪</span><span>🇪🇸</span></div><div class="logo">Chez<br>Nonna<br>🍺</div><div class="fire">✺　✷　✺</div><div class="head">AFTELLING NAAR 2027<br>DÉCOMPTE VERS 2027<div class="rule"></div><div id="clock">05:00</div><div class="rule"></div><div class="sub">CHEZ NONNA · KOKSIJDE</div></div></main>
 <div id="panel"><button id="test60">Test 60 sec.</button><button id="test5">Test 5 min.</button><button id="midnight">Test 00:00</button><button id="real">Echte datum/tijd</button><button id="full">Volledig scherm</button></div><div id="hint"></div><div id="happy"><video id="happyVideo" playsinline muted loop preload="auto"><source src="happy2027.mov" type="video/quicktime"></video></div>
 <script>
