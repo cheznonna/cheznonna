@@ -2,7 +2,11 @@
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090604"><title>Chez Nonna – Oudjaar 2027 test</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090604;color:#4a260d;font-family:Georgia,serif}
-#screen{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fff5d8 0%,#f8e6bd 65%,#b77a25 100%)}
+#screen{position:fixed;inset:0;display:block;background:#fff0cd url("countdown-bg.PNG") center center/100% 100% no-repeat}
+.frame,.flags,.logo,.fire,.sub,.head .rule{display:none!important}
+.head{position:absolute;top:63%;left:24%;right:29%;height:25%;display:flex;align-items:center;justify-content:center;margin:0;padding:0;font-size:0;line-height:1;background:transparent}
+#clock{display:block;width:100%;text-align:center;font-size:clamp(58px,13vw,220px);line-height:1;letter-spacing:.015em}
+
 .frame{position:absolute;inset:1.2%;border:8px ridge #bd872c;box-shadow:inset 0 0 0 3px #f8d77b,inset 0 0 30px #c38a35,0 0 25px #000}
 .flags{position:absolute;top:2%;left:3%;right:3%;height:12%;display:flex;justify-content:space-between;font: bold clamp(22px,6vw,80px) Georgia;color:#b27620}
 .logo{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:clamp(115px,20vw,245px);aspect-ratio:1;border:8px double #b47a21;border-radius:50%;display:grid;place-items:center;text-align:center;background:#fff2d5;box-shadow:0 3px 12px #9a5d19;font-size:clamp(25px,4vw,48px);font-style:italic}
@@ -24,7 +28,7 @@ const clock=document.getElementById('clock'),panel=document.getElementById('pane
 function showHappy(){if(showingHappy)return;showingHappy=true;happy.classList.add('show');document.getElementById('screen').style.display='none';panel.style.display='none';hint.textContent='Happy 2027';try{happyVideo.currentTime=0;const p=happyVideo.play();if(p&&p.catch)p.catch(()=>{hint.classList.add('show');hint.textContent='Tik op het scherm om de Happy 2027-video te starten.';happy.addEventListener('click',()=>happyVideo.play(),{once:true})})}catch(e){hint.classList.add('show')}}
 if(new URLSearchParams(location.search).has('test')){panel.classList.add('show');hint.classList.add('show');hint.textContent='TESTMODUS – gebruik de knoppen linksboven.'}
 function fmt(ms){let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function tick(){if(force){clock.textContent='00:00';showHappy();return}if(testEnd!==null){let left=testEnd-Date.now();if(left<=0){testEnd=null;force=true;clock.textContent='00:00';hint.textContent='00:00 – Happy 2027 fase (video wordt nog gekoppeld)'}else clock.textContent=fmt(left);return}
+function tick(){if(force){clock.textContent='00:00';showHappy();return}if(testEnd!==null){let left=testEnd-Date.now();if(left<=0){testEnd=null;force=true;clock.textContent='00:00';hint.textContent='00:00 – Happy 2027'}else clock.textContent=fmt(left);return}
 let now=new Date(),start=new Date('2026-12-31T23:55:00+01:00'),target=new Date('2027-01-01T00:00:00+01:00');if(now<start)clock.textContent='05:00';else if(now<target)clock.textContent=fmt(target-now);else{clock.textContent='00:00';showHappy()}}
 document.getElementById('test60').onclick=()=>{force=false;testEnd=Date.now()+60000;hint.textContent='Test: 60 seconden';tick()};
 document.getElementById('test5').onclick=()=>{force=false;testEnd=Date.now()+300000;hint.textContent='Test: 5 minuten';tick()};
