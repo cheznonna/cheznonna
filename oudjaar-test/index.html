@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090604"><title>Chez Nonna – Oudjaar 2027 test</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090604;color:#4a260d;font-family:Georgia,serif}
+#screen{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fff5d8 0%,#f8e6bd 65%,#b77a25 100%)}
+.frame{position:absolute;inset:1.2%;border:8px ridge #bd872c;box-shadow:inset 0 0 0 3px #f8d77b,inset 0 0 30px #c38a35,0 0 25px #000}
+.flags{position:absolute;top:2%;left:3%;right:3%;height:12%;display:flex;justify-content:space-between;font: bold clamp(22px,6vw,80px) Georgia;color:#b27620}
+.logo{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:clamp(115px,20vw,245px);aspect-ratio:1;border:8px double #b47a21;border-radius:50%;display:grid;place-items:center;text-align:center;background:#fff2d5;box-shadow:0 3px 12px #9a5d19;font-size:clamp(25px,4vw,48px);font-style:italic}
+.fire{position:absolute;top:28%;left:8%;right:8%;text-align:center;color:#d99b24;font-size:clamp(30px,7vw,80px);letter-spacing:.3em}
+.head{position:absolute;top:49%;left:5%;right:5%;text-align:center;font-size:clamp(18px,3.4vw,46px);font-weight:bold;line-height:1.3}
+.rule{height:2px;background:linear-gradient(90deg,transparent,#9e641a,transparent);margin:12px auto;width:70%}
+#clock{font-family:Georgia,serif;font-weight:bold;font-size:clamp(90px,18vw,245px);line-height:1.1;letter-spacing:.015em;background:linear-gradient(#fff4a0,#f6c02f 40%,#b66b09 65%,#ffe47a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #8c520b;filter:drop-shadow(0 5px 2px #70400c);white-space:nowrap}
+.sub{font-size:clamp(13px,2vw,24px);letter-spacing:.16em}
+#panel{position:fixed;z-index:5;top:12px;left:12px;display:none;gap:8px;flex-wrap:wrap;font:14px system-ui}
+#panel.show{display:flex}button{border:1px solid #d5ad53;background:#201509;color:#fff2c9;border-radius:8px;padding:10px 13px;font:inherit}
+#hint{position:fixed;bottom:10px;left:10px;background:#000b;color:white;padding:7px 10px;border-radius:6px;font:12px system-ui;display:none}
+#hint.show{display:block}
+@media(max-aspect-ratio:1/1){.logo{top:12%}.head{top:47%}#clock{font-size:clamp(76px,17vw,160px)}}
+</style></head><body><main id="screen"><div class="frame"></div><div class="flags"><span>🇮🇹</span><span>🇧🇪</span><span>🇪🇸</span></div><div class="logo">Chez<br>Nonna<br>🍺</div><div class="fire">✺　✷　✺</div><div class="head">AFTELLING NAAR 2027<br>DÉCOMPTE VERS 2027<div class="rule"></div><div id="clock">05:00</div><div class="rule"></div><div class="sub">CHEZ NONNA · KOKSIJDE</div></div></main>
+<div id="panel"><button id="test60">Test 60 sec.</button><button id="test5">Test 5 min.</button><button id="midnight">Test 00:00</button><button id="real">Echte datum/tijd</button><button id="full">Volledig scherm</button></div><div id="hint"></div>
+<script>
+const clock=document.getElementById('clock'),panel=document.getElementById('panel'),hint=document.getElementById('hint');let testEnd=null,force=false;
+if(new URLSearchParams(location.search).has('test')){panel.classList.add('show');hint.classList.add('show');hint.textContent='TESTMODUS – gebruik de knoppen linksboven.'}
+function fmt(ms){let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){if(force){clock.textContent='00:00';return}if(testEnd!==null){let left=testEnd-Date.now();if(left<=0){testEnd=null;force=true;clock.textContent='00:00';hint.textContent='00:00 – Happy 2027 fase (video wordt nog gekoppeld)'}else clock.textContent=fmt(left);return}
+let now=new Date(),start=new Date('2026-12-31T23:55:00+01:00'),target=new Date('2027-01-01T00:00:00+01:00');if(now<start)clock.textContent='05:00';else if(now<target)clock.textContent=fmt(target-now);else clock.textContent='00:00'}
+document.getElementById('test60').onclick=()=>{force=false;testEnd=Date.now()+60000;hint.textContent='Test: 60 seconden';tick()};
+document.getElementById('test5').onclick=()=>{force=false;testEnd=Date.now()+300000;hint.textContent='Test: 5 minuten';tick()};
+document.getElementById('midnight').onclick=()=>{testEnd=null;force=true;hint.textContent='00:00 – Happy 2027 fase (video wordt nog gekoppeld)';tick()};
+document.getElementById('real').onclick=()=>{testEnd=null;force=false;hint.textContent='Echte Belgische datum/tijd actief';tick()};
+document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+tick();setInterval(tick,200);
+</script></body></html>
