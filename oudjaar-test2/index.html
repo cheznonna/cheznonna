@@ -18,7 +18,7 @@ button{font:600 15px system-ui;padding:10px 14px;border-radius:10px;border:1px s
 </div>
 <div id="bar">
 <button onclick="toon('s2')">Loop tot 23:55</button>
-<button onclick="toon('sFoto')">Aftelling foto</button>
+<button onclick="demoFoto()">Aftelling foto</button>
 <button onclick="startV1()">Laatste 10 sec</button>
 <button onclick="toon('s3');speel('v3')">Na aftelling</button>
 <button onclick="toon('s4');speel('v4')">Disco-loop</button>
@@ -32,7 +32,8 @@ einde:new Date('2027-01-01T10:00:00+01:00').getTime()};
 let faseNu='';
 function toon(id){['s2','sFoto','s1','s3','s4'].forEach(x=>$(x).classList.toggle('show',x===id));}
 function speel(id){const v=$(id);v.muted=true;v.play().catch(()=>{});}
-function startV1(){toon('s1');const v=$('v1');v.currentTime=0;speel('v1');}
+let demoEinde=0;function demoFoto(){demoEinde=Date.now()+300000;toon('sFoto');}
+function startV1(){demoEinde=Date.now()+10000;toon('s1');const v=$('v1');v.currentTime=0;speel('v1');}
 $('v3').addEventListener('ended',()=>{toon('s4');speel('v4');});
 function mmss(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 setInterval(()=>{
@@ -42,7 +43,8 @@ setInterval(()=>{
  const uur=Math.floor(sm/3600);
  $('mini').textContent=uur>0?String(uur).padStart(2,'0')+':'+String(Math.floor(sm%3600/60)).padStart(2,'0')+':'+String(sm%60).padStart(2,'0'):mmss(rest);
  let fase = t<T.loopEinde?'loop':t<T.laatste10?'foto':t<T.middernacht?'laatste10':t<T.einde?'na':'einde';
- if(fase!==faseNu){
+ if(demoEinde&&t<demoEinde&&fase==='loop'){faseNu=fase;}
+ else if(fase!==faseNu){
    faseNu=fase;
    if(fase==='loop'){toon('s2');speel('v2');}
    if(fase==='foto'){toon('sFoto');}
@@ -50,6 +52,7 @@ setInterval(()=>{
    if(fase==='na'){toon('s3');const v=$('v3');v.currentTime=0;speel('v3');}
    if(fase==='einde'){toon('s4');speel('v4');}
  }
+ if(demoEinde&&t<demoEinde){$('klokFoto').textContent=mmss(demoEinde-t);$('klok1').textContent=mmss(demoEinde-t);}
  if(fase==='foto')$('klokFoto').textContent=mmss(T.middernacht-t);
  if(fase==='laatste10')$('klok1').textContent=mmss(T.middernacht-t);
 },200);
